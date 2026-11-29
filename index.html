@@ -236,21 +236,6 @@ p { margin: 0 0 1.2rem; }
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
-.sim-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  font: 700 .75rem "JetBrains Mono", monospace;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--teal);
-  background: rgba(0, 245, 212, 0.12);
-  border: 1px solid rgba(0, 245, 212, 0.35);
-  padding: .28rem .7rem;
-  border-radius: 999px;
-  margin-bottom: .85rem;
-}
-
 .ctl label {
   display: flex;
   justify-content: space-between;
@@ -476,7 +461,6 @@ svg text {
   <div class="fig">
     <svg id="d1" viewBox="0 0 360 520" role="img" aria-label="Diagrama de espacio-tiempo interactivo"></svg>
     <div class="ctl">
-      <div class="sim-hint">🎛️ Interactivo · Desliza o elige una velocidad</div>
       <label for="b1"><span>Velocidad de Valeria</span> <span class="m" id="b1v">0,80 c</span></label>
       <input id="b1" type="range" min="10" max="99" value="80">
       
@@ -506,7 +490,6 @@ svg text {
   <div class="fig">
     <svg id="d2" viewBox="0 0 360 520" role="img" aria-label="Diagrama de ruptura de simultaneidad"></svg>
     <div class="ctl">
-      <div class="sim-hint">🎛️ Interactivo · Mueve los controles o dale Play</div>
       <button id="playBtn" class="btn btn-play">▶ Reproducir viaje</button>
       
       <label for="b2"><span>Velocidad de la nave</span> <span class="m" id="b2v">0,80 c</span></label>
