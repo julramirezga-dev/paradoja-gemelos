@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La paradoja de los gemelos: el tiempo también tiene geometría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090617;
+  --surf: rgba(24, 18, 54, 0.72);
+  --surf-solid: #151033;
+  --ink: #F4F2FF;
+  --mut: #B4ACD6;
+  --teal: #00F5D4;     /* Gemelo terrestre */
+  --mag: #FF2A85;      /* Gemela viajera */
+  --amb: #FFBE0B;      /* Luz / Simultaneidad */
+  --vio: #8338EC;      /* Acento cósmico */
+  --sky: #3A86FF;      /* Acento secundario */
+  --line: rgba(167, 150, 255, 0.22);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(131, 56, 236, 0.28), transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(255, 42, 133, 0.22), transparent 40%),
+    radial-gradient(circle at 20% 65%, rgba(0, 245, 212, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 88%, rgba(58, 134, 255, 0.22), transparent 45%);
+  color: var(--ink);
+  font: 400 1.08rem/1.75 "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fondo sutil de estrellas */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 180px, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 260px 90px, var(--teal), transparent),
+    radial-gradient(1.5px 1.5px at 340px 240px, var(--amb), transparent);
+  background-size: 400px 320px;
+  opacity: 0.45;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+}
+
+/* Hero Header */
+.hero {
+  background: linear-gradient(145deg, rgba(34, 24, 78, 0.85), rgba(16, 11, 41, 0.92));
+  border: 1px solid rgba(131, 56, 236, 0.45);
+  border-radius: 24px;
+  padding: 2.4rem 2rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 .78rem "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--amb);
+  background: rgba(255, 190, 11, 0.12);
+  border: 1px solid rgba(255, 190, 11, 0.35);
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+}
+
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  line-height: 1.08;
+  font-weight: 800;
+  margin: 0 0 1.1rem;
+  background: linear-gradient(95deg, #FFFFFF 10%, var(--teal) 50%, var(--mag) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  font-size: 1.18rem;
+  line-height: 1.6;
+  color: #DCD6F7;
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+}
+
+.authors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font: 500 .92rem "Space Grotesk", sans-serif;
+  color: var(--mut);
+}
+
+.authors strong { color: var(--ink); }
+
+/* Secciones narrativas */
+.chapter-tag {
+  display: inline-block;
+  font: 700 .8rem "JetBrains Mono", monospace;
+  color: var(--teal);
+  margin-bottom: .3rem;
+  letter-spacing: .05em;
+}
+
+h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 3.2rem 0 .9rem;
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 28px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--mag), var(--vio));
+  flex-shrink: 0;
+}
+
+p { margin: 0 0 1.2rem; }
+
+.t { color: var(--teal); font-weight: 700; }
+.m { color: var(--mag); font-weight: 700; }
+.a { color: var(--amb); font-weight: 700; }
+
+/* Tarjetas de postulados */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0 1.8rem;
+}
+
+.card-mini {
+  background: var(--surf);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.card-mini:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+}
+
+.card-mini h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.1rem;
+  color: var(--amb);
+}
+
+.card-mini p { margin: 0; font-size: .96rem; color: var(--mut); }
+
+/* Ecuaciones destacadas */
+.eq {
+  font: 700 1.15rem/1.5 "JetBrains Mono", monospace;
+  text-align: center;
+  color: #FFF;
+  background: linear-gradient(var(--surf-solid), var(--surf-solid)) padding-box,
+              linear-gradient(90deg, var(--teal), var(--vio), var(--mag)) border-box;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  overflow-x: auto;
+}
+
+/* Cajas interactivas */
+.fig {
+  background: var(--surf);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(131, 56, 236, 0.4);
+  border-radius: 20px;
+  padding: 1.4rem;
+  margin: 1.8rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  align-items: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.fig svg {
+  flex: 1 1 320px;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  background: rgba(9, 6, 23, 0.65);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: .4rem;
+}
+
+.ctl {
+  flex: 1 1 16rem;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.ctl label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: .98rem;
+  margin-bottom: .35rem;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--mag);
+  cursor: pointer;
+  margin: .3rem 0 1rem;
+  height: 6px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  background: rgba(131, 56, 236, 0.22);
+  border: 1px solid rgba(131, 56, 236, 0.55);
+  color: var(--ink);
+  font: 600 .8rem "Space Grotesk", sans-serif;
+  padding: .4rem .75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+.btn:hover, .btn.active {
+  background: var(--mag);
+  border-color: var(--mag);
+  color: #FFF;
+  box-shadow: 0 0 14px rgba(255, 42, 133, 0.45);
+}
+
+.btn-play {
+  background: linear-gradient(90deg, var(--teal), var(--sky));
+  color: #070514;
+  border: none;
+  font-weight: 800;
+  padding: .5rem 1rem;
+  margin-bottom: .8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.btn-play:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
+}
+
+.ro {
+  background: rgba(11, 8, 28, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .95rem 1.1rem;
+  font-size: .96rem;
+  line-height: 1.65;
+}
+
+.ro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  margin-top: .5rem;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.04);
+  padding: .5rem .7rem;
+  border-radius: 8px;
+}
+
+.stat-box span {
+  display: block;
+  font-size: .75rem;
+  color: var(--mut);
+}
+
+.stat-box strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+}
+
+.note {
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--mut);
+  margin-top: .8rem;
+}
+
+/* Estilos SVG */
+svg text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  fill: var(--mut);
+}
+.g { stroke: rgba(255,255,255,0.07); stroke-width: 1; }
+.ax { stroke: rgba(255,255,255,0.35); stroke-width: 1.3; }
+.e { stroke: var(--teal); stroke-width: 3.2; fill: none; filter: drop-shadow(0 0 5px rgba(0,245,212,0.5)); }
+.v { stroke: var(--mag); stroke-width: 3.2; fill: none; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(255,42,133,0.5)); }
+.l { stroke: var(--amb); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; opacity: .75; }
+.cone { fill: rgba(255, 190, 11, 0.06); }
+.s { stroke: var(--amb); stroke-width: 2; fill: none; filter: drop-shadow(0 0 4px rgba(255,190,11,0.6)); }
+.gh { stroke: var(--amb); stroke-width: 1.1; stroke-dasharray: 3 3; opacity: .55; fill: none; }
+.dt { fill: var(--teal); }
+.dv { fill: var(--mag); }
+
+/* Bloque IA y Bibliografía */
+.refs {
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  font-size: .95rem;
+  color: var(--mut);
+  border: 1px solid var(--line);
+}
+
+.ia {
+  margin-top: 3rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px dashed var(--teal);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.07), rgba(131, 56, 236, 0.09));
+  font-size: .96rem;
+  line-height: 1.65;
+}
+
+.ia h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.08rem;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<main>
+  <header class="hero">
+    <div class="badge">✦ Divulgación Científica · Relatividad Especial</div>
+    <h1>La paradoja de los gemelos: el tiempo también tiene geometría</h1>
+    <p class="lead">Una astronauta viaja hacia una estrella lejana a casi la velocidad de la luz y regresa más joven que su hermano gemelo. ¿Contradicción física o geometría pura? Explora cómo se deforma el "ahora" con diagramas interactivos.</p>
+    <div class="authors">
+      <div>Escrito por <strong>Julian Felipe Ramirez Garcia</strong> &amp; <strong>Danna Guzman De la Rosa</strong></div>
+      <div>Lectura interactiva · 5 min</div>
+    </div>
+  </header>
+
+  <span class="chapter-tag">01 // EL DILEMA CÓSMICO</span>
+  <h2>Dos cumpleaños, un solo reencuentro</h2>
+  <p>Imagina a dos hermanos gemelos de 20 años: <span class="m">Valeria</span> y <span class="t">Mateo</span>. Valeria aborda una nave interestelar de última generación rumbo a un exoplaneta situado a 4 años luz, viajando a una fracción considerable de la velocidad de la luz, y luego da la vuelta para volver a casa. <span class="t">Mateo</span> permanece en la Tierra observando las estrellas.</p>
+  <p>Al abrirse la escotilla en el reencuentro, ocurre algo que desafía el sentido común: para Mateo han pasado 10 años y ya cumple 30, mientras que el reloj biológico y las bitácoras de Valeria marcan apenas 6 años de viaje.</p>
+  <p>Aquí nace la aparente paradoja: si todo movimiento es relativo, desde la ventana de la nave Valeria podría afirmar que fue la Tierra la que se alejó y regresó. Entonces, <strong>¿por qué no envejeció menos Mateo?</strong> La respuesta no está en una ilusión óptica, sino en la arquitectura misma del universo.</p>
+
+  <span class="chapter-tag">02 // LOS CIMIENTOS DE EINSTEIN</span>
+  <h2>Dos reglas que rompen el reloj universal</h2>
+  <p>En 1905, Albert Einstein reformuló nuestra comprensión del movimiento basándose en dos pilares fundamentales que, al combinarse, obligan a abandonar la idea de un tiempo absoluto que corre igual para todos:</p>
+
+  <div class="grid-2">
+    <div class="card-mini">
+      <h3>1. Principio de Relatividad</h3>
+      <p>Las leyes de la física funcionan exactamente igual en cualquier marco de referencia inercial (es decir, en reposo o moviéndose en línea recta a velocidad constante).</p>
+    </div>
+    <div class="card-mini">
+      <h3>2. Invariancia de la luz (c)</h3>
+      <p>La luz en el vacío siempre viaja a <strong>299.792.458 m/s</strong> para cualquier observador, sin importar qué tan rápido persigas un rayo de luz o te alejes de él.</p>
+    </div>
+  </div>
+
+  <p>Si ambos gemelos miden exactamente la misma velocidad para un mismo destello de luz, pero se mueven uno respecto al otro, algo en la ecuación <em>velocidad = distancia / tiempo</em> tiene que ajustarse. Lo que se estira y se encoge son el espacio y el tiempo.</p>
+
+  <span class="chapter-tag">03 // EL RELOJ DE FOTONES</span>
+  <h2>¿Por qué el movimiento frena los relojes?</h2>
+  <p>Para visualizar la dilatación temporal sin ecuaciones complejas, construyamos el reloj más simple posible: dos espejos paralelos separados por una distancia <i>h</i>, entre los cuales rebota un pulso de luz. Cada vez que el fotón sube y baja, suena un "tic".</p>
+
+  <div class="fig">
+    <svg id="lightClockSvg" viewBox="0 0 360 210" role="img" aria-label="Animación comparativa de un reloj de luz en reposo y en movimiento">
+      <!-- Reloj en reposo -->
+      <text x="55" y="20" text-anchor="middle" fill="#00F5D4">RELOJ EN REPOSO</text>
+      <line x1="30" y1="35" x2="80" y2="35" stroke="#00F5D4" stroke-width="4" stroke-linecap="round"/>
+      <line x1="30" y1="175" x2="80" y2="175" stroke="#00F5D4" stroke-width="4" stroke-linecap="round"/>
+      <line x1="55" y1="35" x2="55" y2="175" stroke="rgba(0,245,212,0.25)" stroke-dasharray="4 4"/>
+      <circle id="photonRest" cx="55" cy="175" r="6" fill="#FFBE0B"/>
+      <text x="55" y="196" text-anchor="middle">Trayectoria vertical</text>
+
+      <!-- Separador -->
+      <line x1="115" y1="20" x2="115" y2="195" stroke="rgba(255,255,255,0.12)"/>
+
+      <!-- Reloj en movimiento -->
+      <text x="235" y="20" text-anchor="middle" fill="#FF2A85">RELOJ EN LA NAVE (v)</text>
+      <polyline points="145,175 235,35 325,175" fill="none" stroke="rgba(255,190,11,0.4)" stroke-width="2" stroke-dasharray="5 4"/>
+      <line id="mirrorTop" x1="125" y1="35" x2="165" y2="35" stroke="#FF2A85" stroke-width="4" stroke-linecap="round"/>
+      <line id="mirrorBot" x1="125" y1="175" x2="165" y2="175" stroke="#FF2A85" stroke-width="4" stroke-linecap="round"/>
+      <circle id="photonMove" cx="145" cy="175" r="6" fill="#FFBE0B"/>
+      <text x="235" y="196" text-anchor="middle">Diagonal más larga = tic más lento</text>
+    </svg>
+    <div class="ctl">
+      <p style="margin:0 0 .8rem; font-size:.96rem;">Observa ambos pulsos en tiempo real: mientras el reloj de <span class="m">Valeria</span> avanza hacia la derecha, el fotón debe recorrer una diagonal mucho más larga para tocar el espejo superior y regresar.</p>
+      <p style="margin:0; font-size:.94rem; color:var(--mut);">Como la velocidad de la luz <i>c</i> no puede aumentar para compensar esa distancia extra, el "tic" tarda más en completarse desde el punto de vista de <span class="t">Mateo</span>.</p>
+    </div>
+  </div>
+
+  <p>Aplicando el teorema de Pitágoras a ese triángulo diagonal, obtenemos la relación exacta entre el tiempo medido en tierra ($\Delta t$) y el tiempo propio de la nave ($\Delta \tau$):</p>
+  <div class="eq">Δt = γ · Δτ &nbsp;&nbsp;|&nbsp;&nbsp; γ = 1 / √(1 − v²/c²)</div>
+  <p>El <strong>factor de Lorentz ($\gamma$)</strong> siempre es mayor que 1 cuando hay movimiento. A un 80 % de la velocidad de la luz ($0,80c$), $\gamma = 1,67$; al $99\%$, $\gamma$ supera el valor de $7$. No es ciencia ficción: los satélites GPS deben corregir este efecto cada día para no acumular errores de kilómetros en tu ubicación.</p>
+
+  <span class="chapter-tag">04 // EL MAPA DEL UNIVERSO</span>
+  <h2>Dibujar el tiempo: el diagrama de espacio-tiempo</h2>
+  <p>En 1908, Hermann Minkowski unificó el espacio y el tiempo en un solo escenario geométrico de cuatro dimensiones. En este mapa, el eje horizontal representa la posición ($x$) y el vertical representa el tiempo multiplicado por la velocidad de la luz ($ct$). De este modo, un rayo de luz siempre traza una diagonal perfecta a <strong>45°</strong>.</p>
+  <p>Cada trayectoria se denomina <strong>línea de universo</strong>. Experimenta con el simulador para ver cómo cambian los años vividos por cada gemelo según la rapidez de la nave:</p>
+
+  <div class="fig">
+    <svg id="d1" viewBox="0 0 360 520" role="img" aria-label="Diagrama de espacio-tiempo interactivo"></svg>
+    <div class="ctl">
+      <label for="b1"><span>Velocidad de Valeria</span> <span class="m" id="b1v">0,80 c</span></label>
+      <input id="b1" type="range" min="10" max="99" value="80">
+      
+      <div class="presets">
+        <button class="btn" data-v="30">0,30c (Moderada)</button>
+        <button class="btn" data-v="60">0,60c (Rápida)</button>
+        <button class="btn active" data-v="80">0,80c (Clásica)</button>
+        <button class="btn" data-v="98">0,98c (Extrema)</button>
+      </div>
+
+      <div class="ro" id="r1" aria-live="polite"></div>
+      <p class="note">Cada punto brillante sobre las líneas representa <strong>1 año cumplido</strong> por cada gemelo. Cuenta los puntos: la ruta inclinada siempre tiene menos marcas.</p>
+    </div>
+  </div>
+
+  <span class="chapter-tag">05 // LA GEOMETRÍA OCULTA</span>
+  <h2>La métrica de Minkowski: el signo menos que lo explica todo</h2>
+  <p>En la geometría euclidiana tradicional (la de una hoja de papel), la distancia más corta entre dos puntos es una línea recta. Si das un rodeo, caminas más. Sin embargo, en el espacio-tiempo de Minkowski, la "distancia" entre dos eventos —llamada <strong>intervalo espacio-temporal ($s^2$)</strong>— tiene un signo negativo crucial:</p>
+  <div class="eq">s² = (c·Δt)² − Δx² &nbsp;&nbsp;⟹&nbsp;&nbsp; τ = √(Δt² − Δx²/c²)</div>
+  <p>Ese signo menos invierte nuestra intuición geométrica: <strong>en el espacio-tiempo, la trayectoria recta (sin aceleraciones) es la que maximiza el tiempo propio</strong>. Al viajar 4 años luz en 5 años terrestres ($v = 0,8c$), el tiempo vivido por Valeria en cada tramo es $\sqrt{5^2 - 4^2} = \sqrt{9} = 3\text{ años}$. Ida y vuelta suman 6 años frente a los 10 de Mateo.</p>
+
+  <span class="chapter-tag">06 // EL SECRETO DEL GIRO</span>
+  <h2>La ruptura de la simultaneidad: ¿dónde quedaron los años perdidos?</h2>
+  <p>Todavía queda resolver la pregunta más profunda: durante el viaje de ida, Valeria también ve el reloj de Mateo ir más lento. ¿En qué momento exacto recupera Mateo la ventaja de edad?</p>
+  <p>La clave está en el concepto de <strong>simultaneidad</strong> (lo que cada observador llama "este preciso instante"). Para Mateo en reposo, su línea del "ahora" es horizontal. Para Valeria en movimiento, su plano del "ahora" se inclina con un ángulo que depende de su velocidad. Usa el control deslizante o pulsa <strong>Reproducir viaje</strong> para observar qué ocurre justo cuando la nave da la vuelta:</p>
+
+  <div class="fig">
+    <svg id="d2" viewBox="0 0 360 520" role="img" aria-label="Diagrama de ruptura de simultaneidad"></svg>
+    <div class="ctl">
+      <button id="playBtn" class="btn btn-play">▶ Reproducir viaje</button>
+      
+      <label for="b2"><span>Velocidad de la nave</span> <span class="m" id="b2v">0,80 c</span></label>
+      <input id="b2" type="range" min="10" max="99" value="80">
+      
+      <label for="u2"><span>Progreso del viaje</span> <span class="a" id="u2v">25%</span></label>
+      <input id="u2" type="range" min="0" max="1000" value="250">
+      
+      <div class="ro" id="r2" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p>¡Ahí está la solución! Durante la ida, Valeria calcula que el reloj de Mateo va atrasado (a los 3 años suyos, en la Tierra apenas han pasado 1,8 años). Pero al frenar e invertir su rumbo en la estrella, <strong>Valeria salta de un marco de referencia inercial a otro</strong>.</p>
+  <p>Ese cambio de dirección inclina su línea de simultaneidad hacia el futuro de la Tierra (la zona sombreada entre las líneas punteadas ámbar). En el instante del giro, su noción de "ahora mismo en la Tierra" salta de golpe de <strong>1,8 años a 8,2 años</strong>. Durante el regreso, vuelve a ver el reloj de Mateo avanzar despacio (otros 1,8 años), sumando exactamente $1,8 + 6,4 + 1,8 = 10\text{ años}$.</p>
+
+  <span class="chapter-tag">07 // CONCLUSIÓN</span>
+  <h2>Asimetría física: sentir el universo</h2>
+  <p>La paradoja desaparece porque las experiencias de ambos gemelos nunca fueron simétricas: <strong>Mateo permaneció siempre en un único marco inercial</strong>, mientras que <strong>Valeria tuvo que encender motores, frenar y acelerar</strong> para regresar. Mientras ella sintió las fuerzas de inercia al girar, Mateo disfrutó de su café en total reposo.</p>
+  <p>El tiempo no es un río invisible que fluye idéntico en todo el cosmos; es una dimensión geométrica que cada viajero mide con su propio reloj a lo largo de su camino por el universo.</p>
+
+  <h2>Referencias y lecturas recomendadas</h2>
+  <div class="refs">
+    • <strong>Einstein, A.</strong> (1905). <em>Zur Elektrodynamik bewegter Körper</em> (Sobre la electrodinámica de los cuerpos en movimiento). Annalen der Physik.<br>
+    • <strong>Taylor, E. F., &amp; Wheeler, J. A.</strong> (1992). <em>Spacetime Physics: Introduction to Special Relativity</em>. W. H. Freeman.<br>
+    • <strong>Minkowski, H.</strong> (1908). <em>Raum und Zeit</em> (Espacio y tiempo). Conferencia en la 80ª Asamblea de Científicos Naturales y Médicos Alemanes.
+  </div>
+
+  <section class="ia" aria-labelledby="ia-t">
+    <h3 id="ia-t">✦ Declaración de transparencia: Uso de Inteligencia Artificial</h3>
+    <p style="margin:0">Para la realización de este artículo interactivo se utilizó inteligencia artificial como herramienta de apoyo editorial y técnico, específicamente para <strong>mejorar la escritura, refinar la gramática, optimizar la estructura cohesiva de la narrativa</strong> y asistir en la visualización gráfica de los diagramas interactivos de espacio-tiempo. La conceptualización científica, el planteamiento pedagógico, la verificación rigurosa de las ecuaciones de la Relatividad Especial y la curaduría final fueron desarrollados y validados íntegramente por los autores, <strong>Julian Felipe Ramirez Garcia</strong> y <strong>Danna Guzman De la Rosa</strong>.</p>
+  </section>
+</main>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const T = 10, OX = 46, OY = 480, K = 45;
+const X = x => OX + K * x;
+const Y = t => OY - K * t;
+const f = (n, d = 1) => n.toFixed(d).replace('.', ',');
+
+function el(n, a, p) {
+  const e = document.createElementNS(NS, n);
+  for (const k in a) e.setAttribute(k, a[k]);
+  if (p) p.appendChild(e);
+  return e;
+}
+
+function tx(p, x, y, s, a, fill) {
+  const e = el('text', { x, y, 'text-anchor': a || 'start' }, p);
+  if (fill) e.setAttribute('fill', fill);
+  e.textContent = s;
+  return e;
+}
+
+function ln(p, x1, y1, x2, y2, c) {
+  return el('line', { x1: X(x1), y1: Y(y1), x2: X(x2), y2: Y(y2), class: c }, p);
+}
+
+function drawGrid(svg) {
+  svg.innerHTML = '';
+  // Cono de luz
+  el('polygon', {
+    points: `${X(0)},${Y(0)} ${X(6)},${Y(6)} ${X(6)},${Y(10.3)} ${X(0)},${Y(10.3)}`,
+    class: 'cone'
+  }, svg);
+
+  for (let t = 0; t <= T; t += 2) {
+    ln(svg, 0, t, 6, t, 'g');
+    tx(svg, X(0) - 8, Y(t) + 4, t, 'end');
+  }
+  for (let x = 0; x <= 6; x += 2) {
+    ln(svg, x, 0, x, T + 0.2, 'g');
+    tx(svg, X(x), OY + 16, x, 'middle');
+  }
+  tx(svg, X(0) + 6, 16, 'ct (años)', 'start', '#F4F2FF');
+  tx(svg, X(6), OY + 34, 'x (años luz)', 'end', '#F4F2FF');
+
+  ln(svg, 0, 0, 0, T + 0.3, 'ax');
+  ln(svg, 0, 0, 6.1, 0, 'ax');
+  ln(svg, 0, 0, 6, 6, 'l');
+  tx(svg, X(4.7), Y(5.3), 'Haz de luz (c)', 'start', '#FFBE0B');
+}
+
+function drawPaths(svg, xt) {
+  ln(svg, 0, 0, 0, T, 'e');
+  el('polyline', {
+    points: `${X(0)},${Y(0)} ${X(xt)},${Y(T / 2)} ${X(0)},${Y(T)}`,
+    class: 'v'
+  }, svg);
+  tx(svg, X(0) + 8, Y(T) + 4, 'Mateo (Tierra)', 'start', '#00F5D4');
+  tx(svg, Math.min(X(xt) + 8, 265), Y(T / 2) + 4, 'Giro (Valeria)', 'start', '#FF2A85');
+}
+
+/* Diagrama 1: Dilatación temporal y puntos de año propio */
+function updateD1() {
+  const b = +document.getElementById('b1').value / 100;
+  const svg = document.getElementById('d1');
+  const g = 1 / Math.sqrt(1 - b * b);
+  const xt = b * T / 2;
+
+  drawGrid(svg);
+  drawPaths(svg, xt);
+
+  // Puntos de años en Tierra
+  for (let k = 1; k <= T; k++) {
+    el('circle', { cx: X(0), cy: Y(k), r: 3.8, class: 'dt' }, svg);
+  }
+  // Puntos de años en Nave
+  for (let k = 1; k * g <= T / 2 + 1e-9; k++) {
+    const t = k * g, x = b * t;
+    el('circle', { cx: X(x), cy: Y(t), r: 4, class: 'dv' }, svg);
+    el('circle', { cx: X(x), cy: Y(T - t), r: 4, class: 'dv' }, svg);
+  }
+
+  document.getElementById('b1v').textContent = `${f(b, 2)} c`;
+  document.getElementById('r1').innerHTML = `
+    <div>Factor de Lorentz: <strong>γ = ${f(g, 2)}</strong></div>
+    <div class="ro-grid">
+      <div class="stat-box"><span>Mateo (Tierra)</span><strong class="t">${f(T)} años</strong></div>
+      <div class="stat-box"><span>Valeria (Nave)</span><strong class="m">${f(T / g)} años</strong></div>
+      <div class="stat-box"><span>Distancia máxima</span><strong>${f(xt)} a.l.</strong></div>
+      <div class="stat-box"><span>Diferencia de edad</span><strong class="a">${f(T - T / g)} años</strong></div>
+    </div>
+  `;
+}
+
+/* Diagrama 2: Ruptura de simultaneidad */
+function updateD2() {
+  const b = +document.getElementById('b2').value / 100;
+  const u = +document.getElementById('u2').value / 1000;
+  const svg = document.getElementById('d2');
+  const g = 1 / Math.sqrt(1 - b * b);
+  const xt = b * T / 2;
+
+  drawGrid(svg);
+
+  const t = u * T;
+  const out = t <= T / 2;
+  const x = out ? b * t : b * (T - t);
+
+  // Límites de simultaneidad en el punto de giro
+  const a0 = T / (2 * g * g);
+  const c0 = (T / 2) * (1 + b * b);
+
+  // Zona sombreada del salto temporal en la Tierra
+  el('polygon', {
+    points: `${X(0)},${Y(a0)} ${X(xt)},${Y(T / 2)} ${X(0)},${Y(c0)}`,
+    fill: 'rgba(255, 190, 11, 0.14)'
+  }, svg);
+
+  el('line', { x1: X(0), y1: Y(a0), x2: X(6), y2: Y(a0 + 6 * b), class: 'gh' }, svg);
+  el('line', { x1: X(0), y1: Y(c0), x2: X(6), y2: Y(c0 - 6 * b), class: 'gh' }, svg);
+
+  drawPaths(svg, xt);
+
+  // Línea del "Ahora" actual de Valeria
+  const e0 = out ? t / (g * g) : t + b * x;
+  const sl = out ? b : -b;
+  el('line', { x1: X(0), y1: Y(e0), x2: X(6), y2: Y(e0 + 6 * sl), class: 's' }, svg);
+
+  // Marcadores de posición
+  el('circle', { cx: X(x), cy: Y(t), r: 6, class: 'dv' }, svg);
+  el('circle', { cx: X(0), cy: Y(e0), r: 6, class: 'dt' }, svg);
+
+  const tau = out ? t / g : (T / g) - (T - t) / g;
+  document.getElementById('b2v').textContent = `${f(b, 2)} c`;
+  document.getElementById('u2v').textContent = `${Math.round(u * 100)}%`;
+
+  document.getElementById('r2').innerHTML = `
+    <div class="ro-grid" style="margin-top:0">
+      <div class="stat-box"><span>Reloj de Valeria</span><strong class="m">${f(tau)} años</strong></div>
+      <div class="stat-box"><span>"Ahora" en la Tierra</span><strong class="t">${f(e0)} años</strong></div>
+    </div>
+    <p class="note" style="margin-bottom:0">
+      ${out 
+        ? `<strong>Tramo de ida:</strong> Para Valeria, el reloj terrestre marca menos que el suyo (${f(e0)} vs ${f(tau)} años).` 
+        : `<strong>Tramo de vuelta:</strong> Al invertir rumbo, su línea de simultaneidad barrió de golpe <strong>${f(c0 - a0)} años</strong> en la Tierra.`}
+    </p>
+  `;
+}
+
+/* Botones de velocidad preestablecida */
+document.querySelectorAll('.presets .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.presets .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.v;
+    document.getElementById('b1').value = v;
+    document.getElementById('b2').value = v;
+    updateD1();
+    updateD2();
+  });
+});
+
+/* Sincronización suave de sliders */
+document.getElementById('b1').addEventListener('input', e => {
+  document.getElementById('b2').value = e.target.value;
+  updateD1();
+  updateD2();
+});
+document.getElementById('b2').addEventListener('input', e => {
+  document.getElementById('b1').value = e.target.value;
+  updateD1();
+  updateD2();
+});
+document.getElementById('u2').addEventListener('input', updateD2);
+
+/* Botón Play/Pausa para el viaje */
+let playing = false, rafId = null;
+const playBtn = document.getElementById('playBtn');
+const u2Slider = document.getElementById('u2');
+
+function stepTrip() {
+  if (!playing) return;
+  let val = +u2Slider.value + 4;
+  if (val > 1000) val = 0;
+  u2Slider.value = val;
+  updateD2();
+  rafId = requestAnimationFrame(stepTrip);
+}
+
+playBtn.addEventListener('click', () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ Pausar viaje' : '▶ Reproducir viaje';
+  if (playing) {
+    if (+u2Slider.value >= 995) u2Slider.value = 0;
+    stepTrip();
+  } else {
+    cancelAnimationFrame(rafId);
+  }
+});
+
+/* Animación continua del reloj de fotones */
+function animateLightClock(ts) {
+  const period = 2400; // ms por ciclo completo
+  const p = (ts % period) / period; // 0 a 1
+  const bounce = p < 0.5 ? (p * 2) : (2 - p * 2); // 0 -> 1 -> 0
+
+  // Fotón en reposo
+  const yRest = 175 - bounce * 140;
+  document.getElementById('photonRest').setAttribute('cy', yRest);
+
+  // Fotón y espejos en movimiento
+  const xMove = 145 + p * 180;
+  const yMove = 175 - bounce * 140;
+  document.getElementById('photonMove').setAttribute('cx', xMove);
+  document.getElementById('photonMove').setAttribute('cy', yMove);
+  document.getElementById('mirrorTop').setAttribute('x1', xMove - 20);
+  document.getElementById('mirrorTop').setAttribute('x2', xMove + 20);
+  document.getElementById('mirrorBot').setAttribute('x1', xMove - 20);
+  document.getElementById('mirrorBot').setAttribute('x2', xMove + 20);
+
+  requestAnimationFrame(animateLightClock);
+}
+
+updateD1();
+updateD2();
+requestAnimationFrame(animateLightClock);
+</script>
+</body>
+</html>
